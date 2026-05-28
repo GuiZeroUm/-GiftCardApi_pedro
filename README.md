@@ -26,9 +26,11 @@ JWT_PUBLIC_KEY_PEM="-----BEGIN PUBLIC KEY-----\n...\n-----END PUBLIC KEY-----"
 ## Railway
 
 1. Serviço Laravel + PostgreSQL no mesmo projeto.
-2. No serviço da API, referencie `DATABASE_URL` do Postgres (variável privada).
-3. Release command: `php artisan migrate --force`
-4. Variáveis JWT iguais ao Nuxt.
+2. **Settings → Networking → Generate Domain** no serviço da API (sem domínio público, o edge retorna `Application not found` e o browser mostra erro de CORS).
+3. No serviço da API, referencie `DATABASE_URL` do Postgres (variável privada).
+4. Release command: `php artisan migrate --force`
+5. Variáveis JWT iguais ao Nuxt (`JWT_ISSUER` = URL da Vercel do auth).
+6. No Nuxt: `NUXT_PUBLIC_GIFT_CARD_API_URL=https://giftcardapipedro-production.up.railway.app/api`
 
 ```env
 APP_ENV=production
