@@ -7,8 +7,14 @@ use Illuminate\Database\Eloquent\Model;
 class GiftCard extends Model
 {
     protected $fillable = [
-    'code',
-    'balance',
-    'is_active'
-];
+        'user_id',
+        'code',
+        'balance',
+        'is_active',
+    ];
+
+    protected $casts = [
+        'balance' => 'decimal:2',
+        'is_active' => 'boolean',
+    ];
 }
